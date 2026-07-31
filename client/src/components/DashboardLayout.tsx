@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import { ReactNode, useEffect } from "react";
 import { useLocation } from "wouter";
 import { Search, Clock, LogOut, Loader2, Menu, Home as HomeIcon } from "lucide-react";
 import { useAuth } from "@/_core/hooks/useAuth";
@@ -31,6 +31,10 @@ const MENU_ITEMS = [
 export default function DashboardLayout({ children }: { children: ReactNode }) {
   const [location, setLocation] = useLocation();
   const { user, logout, isLogoutPending, loading } = useAuth();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location]);
 
   if (loading) {
     return <DashboardLayoutSkeleton />;
