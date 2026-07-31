@@ -112,19 +112,22 @@ export default function Home() {
       {/* Real-time Stats */}
       <div className="container max-w-6xl mx-auto px-4 mb-32">
         <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: false, margin: "-100px" }}
           className="grid grid-cols-1 md:grid-cols-3 gap-6"
         >
           {stats.map((item, i) => (
-            <Card key={i} className="bg-white shadow-sm border border-gray-200 rounded-[2rem] p-8 text-center hover:shadow-md transition-shadow">
-              <div className="w-16 h-16 mx-auto bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center mb-6">
-                <item.icon className="w-8 h-8" />
-              </div>
-              <h3 className="font-extrabold text-slate-900 mb-2 text-4xl">{item.count}</h3>
-              <p className="text-slate-700 font-bold text-lg">{item.label}</p>
-            </Card>
+            <motion.div key={i} variants={itemVariants}>
+              <Card className="bg-white shadow-sm border border-gray-200 rounded-[2rem] p-8 text-center hover:shadow-md transition-shadow">
+                <div className="w-16 h-16 mx-auto bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center mb-6">
+                  <item.icon className="w-8 h-8" />
+                </div>
+                <h3 className="font-extrabold text-slate-900 mb-2 text-4xl">{item.count}</h3>
+                <p className="text-slate-700 font-bold text-lg">{item.label}</p>
+              </Card>
+            </motion.div>
           ))}
         </motion.div>
       </div>
@@ -136,19 +139,19 @@ export default function Home() {
           <p className="text-xl text-slate-800 max-w-2xl mx-auto font-medium">A powerful suite of tools designed to maximize your outreach potential.</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {features.map((feature, i) => (
-            <motion.div
-              key={feature.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1, duration: 0.5 }}
-            >
-              <Card className="bg-white p-8 h-full border border-gray-200 shadow-sm rounded-[2rem] hover:shadow-md transition-all">
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: false, margin: "-100px" }}
+          className="grid grid-cols-1 md:grid-cols-2 gap-8"
+        >
+          {features.map((feature) => (
+            <motion.div key={feature.title} variants={itemVariants}>
+              <Card className="bg-white p-8 h-full border border-gray-200 shadow-sm rounded-[2rem] hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
                 <div className="flex gap-6">
                   <div className="flex-shrink-0">
-                    <div className="w-14 h-14 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center">
+                    <div className="w-14 h-14 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center group-hover:scale-110 transition-transform">
                       <feature.icon className="w-7 h-7 text-indigo-600" />
                     </div>
                   </div>
@@ -160,7 +163,7 @@ export default function Home() {
               </Card>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
 
       {/* How it Works Section */}
@@ -171,24 +174,30 @@ export default function Home() {
           <div className="relative z-10">
             <h2 className="text-4xl font-extrabold text-slate-950 mb-16 tracking-tight">How it works in 3 steps</h2>
             
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-              <div className="flex flex-col items-center">
+            <motion.div 
+              variants={containerVariants}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: false, margin: "-100px" }}
+              className="grid grid-cols-1 md:grid-cols-3 gap-12"
+            >
+              <motion.div variants={itemVariants} className="flex flex-col items-center">
                 <div className="w-16 h-16 rounded-full bg-slate-900 text-white font-black text-2xl flex items-center justify-center mb-6 shadow-lg">1</div>
                 <h3 className="text-2xl font-bold text-slate-950 mb-3">Define Target</h3>
                 <p className="text-slate-800 text-lg">Enter your ideal business category and city, or let our AI analyze your product to find the perfect fit.</p>
-              </div>
-              <div className="flex flex-col items-center relative">
+              </motion.div>
+              <motion.div variants={itemVariants} className="flex flex-col items-center relative">
                 <div className="hidden md:block absolute top-8 left-[-20%] w-[140%] h-[2px] bg-gray-200 border-dashed border-t-2 z-[-1]" />
                 <div className="w-16 h-16 rounded-full bg-indigo-600 text-white font-black text-2xl flex items-center justify-center mb-6 shadow-lg shadow-indigo-500/30">2</div>
                 <h3 className="text-2xl font-bold text-slate-950 mb-3">Extract Leads</h3>
                 <p className="text-slate-800 text-lg">Our engine scans multiple premium directories concurrently to gather verified contact information.</p>
-              </div>
-              <div className="flex flex-col items-center relative">
+              </motion.div>
+              <motion.div variants={itemVariants} className="flex flex-col items-center relative">
                 <div className="w-16 h-16 rounded-full bg-slate-900 text-white font-black text-2xl flex items-center justify-center mb-6 shadow-lg">3</div>
                 <h3 className="text-2xl font-bold text-slate-950 mb-3">Export & Close</h3>
                 <p className="text-slate-800 text-lg">Download a clean CSV with names, phone numbers, and emails ready for your CRM and outreach campaigns.</p>
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
           </div>
         </div>
       </div>
@@ -201,7 +210,8 @@ export default function Home() {
           <motion.div 
             variants={containerVariants}
             initial="hidden"
-            animate="show"
+            whileInView="show"
+            viewport={{ once: false, margin: "-100px" }}
             className="grid grid-cols-1 md:grid-cols-3 gap-6"
           >
             {/* Primary Action */}
