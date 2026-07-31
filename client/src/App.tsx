@@ -11,27 +11,26 @@ import HistoryPage from "./pages/HistoryPage";
 import ResultsPage from "./pages/ResultsPage";
 import Home from "./pages/Home";
 import { useAuth } from "@/_core/hooks/useAuth";
+import { startLogin } from "@/const";
+
+function ProtectedRoute({ component: Component, params }: { component: any, params?: any }) {
+  const { isAuthenticated, loading } = useAuth();
+  if (loading) return null;
+  if (!isAuthenticated) {
+    startLogin();
+    return null;
+  }
+  return <Component params={params} />;
+}
 
 function Router() {
-  const { isAuthenticated } = useAuth();
-
-  if (!isAuthenticated) {
-    return (
-      <Switch>
-        <Route path="/" component={Home} />
-        <Route path="/404" component={NotFound} />
-        <Route component={NotFound} />
-      </Switch>
-    );
-  }
-
   return (
     <DashboardLayout>
       <Switch>
         <Route path="/" component={Home} />
-        <Route path="/search" component={SearchPage} />
-        <Route path="/history" component={HistoryPage} />
-        <Route path="/results/:searchId" component={ResultsPage} />
+        <Route path="/search">{() => <ProtectedRoute component={SearchPage} />}</Route>
+        <Route path="/history">{() => <ProtectedRoute component={HistoryPage} />}</Route>
+        <Route path="/results/:searchId">{(params) => <ProtectedRoute component={ResultsPage} params={params} />}</Route>
         <Route path="/404" component={NotFound} />
         <Route component={NotFound} />
       </Switch>

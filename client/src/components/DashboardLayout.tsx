@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { useLocation } from "wouter";
-import { Search, Clock, LogOut, Loader2, Menu } from "lucide-react";
+import { Search, Clock, LogOut, Loader2, Menu, Home as HomeIcon } from "lucide-react";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -23,6 +23,7 @@ import { DashboardLayoutSkeleton } from './DashboardLayoutSkeleton';
 import { startLogin } from "@/const";
 
 const MENU_ITEMS = [
+  { icon: HomeIcon, label: "Home", path: "/" },
   { icon: Search, label: "Search", path: "/search" },
   { icon: Clock, label: "History", path: "/history" },
 ];
@@ -35,30 +36,6 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
     return <DashboardLayoutSkeleton />;
   }
 
-  if (!user) {
-    return (
-      <div className="flex items-center justify-center min-h-screen bg-transparent">
-        <div className="flex flex-col items-center gap-8 p-8 max-w-md w-full">
-          <div className="flex flex-col items-center gap-6">
-            <h1 className="text-2xl font-semibold tracking-tight text-center text-foreground">
-              Sign in to continue
-            </h1>
-            <p className="text-sm text-muted-foreground text-center max-w-sm">
-              Access to this dashboard requires authentication. Continue to launch the login flow.
-            </p>
-          </div>
-          <Button
-            onClick={() => startLogin()}
-            size="lg"
-            className="w-full shadow-lg hover:shadow-xl transition-all bg-indigo-600 text-white hover:bg-indigo-700"
-          >
-            Sign in
-          </Button>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="min-h-screen bg-transparent flex flex-col">
       {/* Floating Island Navigation Bar */}
@@ -68,9 +45,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
             <div className="flex items-center gap-8">
               {/* Logo */}
               <a href="/" className="flex items-center gap-3 cursor-pointer transition-transform hover:scale-105">
-                <div className="w-9 h-9 rounded-full bg-indigo-600 flex items-center justify-center shrink-0 shadow-md">
-                  <Search className="w-4 h-4 text-white" />
-                </div>
+
                 <span className="font-extrabold text-lg hidden sm:inline-block tracking-tight">
                   <span className="text-slate-900">Leads </span>
                   <span className="text-indigo-600">Scraper</span>
@@ -99,43 +74,46 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
             </div>
 
             <div className="flex items-center gap-4">
-              {/* User Dropdown */}
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <button className="flex items-center gap-2 focus:outline-none rounded-full p-0.5 hover:ring-2 hover:ring-indigo-100 transition-all">
-                    <Avatar className="h-9 w-9 border border-gray-200 shadow-sm bg-indigo-50">
-                      <AvatarFallback className="text-xs font-semibold text-indigo-700 bg-transparent">
-                        {user?.name?.charAt(0).toUpperCase()}
-                      </AvatarFallback>
-                    </Avatar>
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent className="w-56 mt-2 rounded-xl" align="end">
-                  <DropdownMenuLabel className="font-normal px-3 py-2">
-                    <div className="flex flex-col space-y-1">
-                      <p className="text-sm font-semibold leading-none text-gray-900">
-                        {user?.name}
-                      </p>
-                      <p className="text-xs leading-none text-gray-500 font-medium">
-                        {user?.email}
-                      </p>
-                    </div>
-                  </DropdownMenuLabel>
-                  <DropdownMenuSeparator className="bg-gray-100" />
-                  <DropdownMenuItem
-                    className="text-red-600 focus:text-red-700 focus:bg-red-50 cursor-pointer font-medium py-2.5 rounded-lg"
-                    onClick={() => logout()}
-                    disabled={isLogoutPending}
-                  >
-                    {isLogoutPending ? (
-                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                    ) : (
-                      <LogOut className="w-4 h-4 mr-2" />
-                    )}
-                    Sign out
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+              {user ? (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <button className="flex items-center gap-2 focus:outline-none rounded-full p-0.5 hover:ring-2 hover:ring-indigo-100 transition-all">
+                      <Avatar className="h-9 w-9 border border-gray-200 shadow-sm bg-indigo-50">
+                        <AvatarFallback className="text-xs font-semibold text-indigo-700 bg-transparent">
+                          {user?.name?.charAt(0).toUpperCase()}
+                        </AvatarFallback>
+                      </Avatar>
+                    </button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent className="w-56 mt-2 rounded-xl" align="end">
+                    <DropdownMenuLabel className="font-normal px-3 py-2">
+                      <div className="flex flex-col space-y-1">
+                        <p className="text-sm font-semibold leading-none text-gray-900">
+                          {user?.name}
+                        </p>
+                        <p className="text-xs leading-none text-gray-500 font-medium">
+                          {user?.email}
+                        </p>
+                      </div>
+                    </DropdownMenuLabel>
+                    <DropdownMenuSeparator className="bg-gray-100" />
+                    <DropdownMenuItem
+                      className="text-red-600 focus:text-red-700 focus:bg-red-50 cursor-pointer font-medium py-2.5 rounded-lg"
+                      onClick={() => logout()}
+                      disabled={isLogoutPending}
+                    >
+                      {isLogoutPending ? (
+                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      ) : (
+                        <LogOut className="w-4 h-4 mr-2" />
+                      )}
+                      Sign out
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              ) : (
+                <Button onClick={() => startLogin()} className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-full px-6 shadow-md">Sign In</Button>
+              )}
 
               {/* Mobile Menu */}
               <Sheet>
