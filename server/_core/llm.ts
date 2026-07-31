@@ -212,10 +212,16 @@ const normalizeToolChoice = (
   return toolChoice;
 };
 
-const resolveApiUrl = () =>
-  ENV.forgeApiUrl && ENV.forgeApiUrl.trim().length > 0
-    ? `${ENV.forgeApiUrl.replace(/\/$/, "")}/v1/chat/completions`
-    : "https://forge.manus.im/v1/chat/completions";
+const resolveApiUrl = () => {
+  if (ENV.forgeApiUrl && ENV.forgeApiUrl.trim().length > 0) {
+    const url = ENV.forgeApiUrl.trim();
+    if (url.endsWith("/chat/completions")) {
+      return url;
+    }
+    return `${url.replace(/\/$/, "")}/v1/chat/completions`;
+  }
+  return "https://forge.manus.im/v1/chat/completions";
+};
 
 const assertApiKey = () => {
   if (!ENV.forgeApiKey) {
@@ -270,7 +276,7 @@ const normalizeResponseFormat = ({
 
 const RETRY_MAX_RETRIES = 4;
 const RETRY_BASE_DELAY_MS = 500;
-const RETRY_MAX_DELAY_MS = 30_000;
+const RETRY_MAX_DELAY_MS = 65_000;
 
 type FetchInit = NonNullable<Parameters<typeof fetch>[1]>;
 
@@ -310,6 +316,10 @@ const fetchWithBackoff = async (
       const response = await fetch(url, init);
       if (response.ok || attempt === RETRY_MAX_RETRIES) {
         return response;
+      }
+
+      if (response.status >= 400 && response.status < 500 && response.status !== 429) {
+        return response; // Do not retry client errors except 429
       }
 
       const retryAfterMs = parseRetryAfter(

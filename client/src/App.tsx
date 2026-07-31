@@ -4,6 +4,7 @@ import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import BackgroundPattern from "./components/BackgroundPattern";
 import DashboardLayout from "./components/DashboardLayout";
 import SearchPage from "./pages/SearchPage";
 import HistoryPage from "./pages/HistoryPage";
@@ -43,6 +44,7 @@ function App() {
     <ErrorBoundary>
       <ThemeProvider defaultTheme="light">
         <TooltipProvider>
+          <BackgroundPattern />
           <Toaster richColors position="top-right" />
           <Router />
         </TooltipProvider>

@@ -108,22 +108,26 @@ export default function HistoryPage() {
       >
         <div className="max-w-4xl mx-auto">
           {/* Header */}
-          <div className="mb-8 flex items-start justify-between gap-4">
+          <div className="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <div>
-              <h1 className="text-3xl font-extrabold text-foreground mb-2 tracking-tight">Search History</h1>
-              <p className="text-muted-foreground">View and revisit your previous business searches</p>
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full macos-glass border border-white/80 mb-6 shadow-lg shadow-indigo-500/10">
+                <Clock className="w-4 h-4 text-indigo-600" />
+                <span className="text-sm font-bold text-gray-800 tracking-wide">Command Center</span>
+              </div>
+              <h1 className="text-4xl lg:text-5xl font-extrabold text-gray-900 mb-3 tracking-tighter">Search <span className="premium-gradient-text">History</span></h1>
+              <p className="text-lg text-gray-500 font-medium">Revisit and export your generated lead campaigns.</p>
             </div>
             <Button
               onClick={handleExportAll}
               disabled={exportAllQuery.isLoading}
-              className="shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm transition-all duration-300"
+              className="shrink-0 h-14 px-6 text-base font-bold macos-button-primary rounded-2xl shadow-xl shadow-indigo-500/20 hover:-translate-y-1 transition-all duration-300"
             >
               {exportAllQuery.isLoading ? (
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                <Loader2 className="w-5 h-5 mr-3 animate-spin" />
               ) : (
-                <FileSpreadsheet className="w-4 h-4 mr-2" />
+                <FileSpreadsheet className="w-5 h-5 mr-3" />
               )}
-              Export All (One Click)
+              Export All to Excel
             </Button>
           </div>
 
@@ -133,11 +137,11 @@ export default function HistoryPage() {
               <Loader2 className="w-6 h-6 animate-spin text-indigo-500" />
             </div>
           ) : !history || history.length === 0 ? (
-            <div className="text-center py-20 bg-gray-50 border border-gray-100 rounded-2xl shadow-sm">
+            <div className="text-center py-20 glass-card">
               <Search className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
               <h3 className="text-lg font-semibold text-foreground mb-2">No searches yet</h3>
               <p className="text-muted-foreground mb-6">Start searching for businesses to see your history here</p>
-              <Button asChild className="bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 shadow-sm hover:shadow">
+              <Button asChild className="macos-button rounded-xl px-6 h-10">
                 <a href="/search">Start a Search</a>
               </Button>
             </div>
@@ -154,19 +158,19 @@ export default function HistoryPage() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: i * 0.05, duration: 0.3 }}
                   >
-                    <Card className="glass-card cursor-pointer"
+                    <Card className="glass-card cursor-pointer border-white/80 hover:shadow-xl hover:shadow-indigo-500/10 transition-all duration-300 group"
                       onClick={() => handleViewResults(item.id)}>
-                      <CardContent className="p-5">
-                        <div className="flex items-center justify-between gap-4">
-                          <div className="flex items-center gap-4 flex-1 min-w-0">
-                            <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 border border-primary/20">
-                              <Building2 className="w-5 h-5 text-primary" />
+                      <CardContent className="p-6">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                          <div className="flex items-center gap-5 flex-1 min-w-0">
+                            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500/10 to-purple-500/10 flex items-center justify-center shrink-0 border border-indigo-100 group-hover:scale-110 transition-transform duration-300">
+                              <Building2 className="w-7 h-7 text-indigo-600" />
                             </div>
                             <div className="flex-1 min-w-0">
-                              <div className="flex items-center gap-2 mb-1">
-                                <h3 className="font-semibold text-foreground truncate">{item.businessType}</h3>
-                                <span className={`inline-flex items-center gap-1 text-xs font-medium ${status.color}`}>
-                                  <StatusIcon className="w-3 h-3" />
+                              <div className="flex items-center gap-3 mb-2">
+                                <h3 className="text-xl font-bold text-gray-900 truncate tracking-tight">{item.businessType}</h3>
+                                <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold ${status.color.replace('text-', 'bg-').replace('500', '50')} ${status.color}`}>
+                                  <StatusIcon className="w-3.5 h-3.5" />
                                   {status.label}
                                 </span>
                               </div>

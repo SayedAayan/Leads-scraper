@@ -6,6 +6,7 @@ import { z } from "zod";
 import { scrapeBusinesses } from "./services/scraper";
 import { generateExcelExport, generateFullExportCSV, generateAllInOneExcel } from "./services/excelExport";
 import * as db from "./db";
+import { invokeLLM } from "./_core/llm";
 
 // Major Indian cities for "All India" search (expanded to cover ALL of India for massive scale)
 const ALL_INDIA_CITIES = [
@@ -410,6 +411,46 @@ export const appRouter = router({
           totalSearches: searches.length,
           businessTypes: [...new Set(searches.map(s => s.businessType))],
         };
+      }),
+
+    analyzeProviderService: protectedProcedure
+      .input(z.object({
+        text: z.string().optional(),
+        imageBase64: z.string().optional(),
+        mimeType: z.string().optional()
+      }))
+      .mutation(async ({ input }) => {
+        try {
+          const content: any[] = [];
+          
+          if (input.text) {
+            content.push({ type: "text", text: `Here is the website URL or description of the service I provide:\n${input.text}` });
+          }
+          
+          if (input.imageBase64 && input.mimeType) {
+            content.push({ 
+              type: "image_url", 
+              image_url: { url: `data:${input.mimeType};base64,${input.imageBase64}` } 
+            });
+          }
+          
+          content.push({
+            type: "text",
+            text: "Based on the provided marketing material or website description, determine what service this business is selling. Output a very short 2-6 word string describing what their ideal client needs to improve their business. For example, if the user sells web design, output 'Needs Web Design'. If they sell SEO, output 'Needs SEO'. If they sell social media management, output 'Needs Social Media Management'. If they sell an AI cold calling bot, output 'Needs AI Cold Calling'. ONLY output the short requirement string, nothing else."
+          });
+
+          const result = await invokeLLM({
+            messages: [{ role: "user", content }],
+            model: "gemini-3.5-flash", // Use a vision capable model
+            maxTokens: 500,
+          });
+
+          const responseText = result.choices[0].message.content as string;
+          return { requirement: responseText.trim().replace(/^['"]|['"]$/g, '') };
+        } catch (error) {
+          console.error("AI Analysis failed", error);
+          throw new Error("Failed to analyze service");
+        }
       }),
   }),
 });

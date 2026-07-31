@@ -311,7 +311,11 @@ function generateOneLinePitch(requirement: string, businessType: string): string
   }
 
   // Generic fallback
-  return `Appears to be missing ${requirement}. Strong candidate for pitching ${requirement} services to this ${entity}.`;
+  if (reqLower.startsWith("needs ") || reqLower.startsWith("missing ") || reqLower.startsWith("no ")) {
+    return `Identified as a prospect for: ${requirement}. Strong candidate for pitching your services to this ${entity}.`;
+  }
+  
+  return `Appears to need ${requirement}. Strong candidate for pitching ${requirement} services to this ${entity}.`;
 }
 
 export async function scrapeBusinesses(

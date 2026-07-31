@@ -130,17 +130,20 @@ export default function ResultsPage() {
         <div className="max-w-7xl mx-auto">
           {/* Header */}
           <div className="flex items-center justify-between mb-8">
-            <div className="flex items-center gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={() => navigate("/history")}
-                className="text-gray-500"
+                className="text-gray-500 hover:text-gray-900 bg-white/50 hover:bg-white macos-glass px-4 py-2 rounded-full shadow-sm transition-all"
               >
-                <ArrowLeft className="w-4 h-4 mr-1" />
-                Back
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Back to History
               </Button>
-              <div>
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center shrink-0">
+                  <BarChart3 className="w-6 h-6 text-indigo-600" />
+                </div>
                 <h1 className="text-2xl lg:text-3xl font-bold text-gray-900">
                   {searchData?.businessType || "Results"}
                 </h1>
@@ -155,32 +158,31 @@ export default function ResultsPage() {
             </div>
 
             {/* Export Buttons */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-3 mt-6 lg:mt-0">
               <Button
-                variant="outline"
-                size="sm"
+                size="lg"
                 onClick={handleExportExcel}
                 disabled={excelMutation.isLoading}
-                className="border-green-200 text-green-700 hover:bg-green-50"
+                className="macos-button-primary rounded-xl font-bold h-12 px-6 shadow-lg shadow-indigo-500/20 hover:-translate-y-0.5 transition-all"
               >
                 {excelMutation.isLoading ? (
-                  <Loader2 className="w-4 h-4 mr-1.5 animate-spin" />
+                  <Loader2 className="w-5 h-5 mr-2 animate-spin" />
                 ) : (
-                  <FileSpreadsheet className="w-4 h-4 mr-1.5" />
+                  <FileSpreadsheet className="w-5 h-5 mr-2" />
                 )}
                 Export Excel
               </Button>
               <Button
                 variant="outline"
-                size="sm"
+                size="lg"
                 onClick={handleExportCSV}
                 disabled={csvMutation.isLoading}
-                className="border-blue-200 text-blue-700 hover:bg-blue-50"
+                className="macos-button rounded-xl font-bold h-12 px-6 bg-white hover:bg-gray-50 border-gray-200 text-gray-700 shadow-sm hover:-translate-y-0.5 transition-all"
               >
                 {csvMutation.isLoading ? (
-                  <Loader2 className="w-4 h-4 mr-1.5 animate-spin" />
+                  <Loader2 className="w-5 h-5 mr-2 animate-spin" />
                 ) : (
-                  <Download className="w-4 h-4 mr-1.5" />
+                  <Download className="w-5 h-5 mr-2" />
                 )}
                 Export CSV
               </Button>
@@ -189,26 +191,33 @@ export default function ResultsPage() {
 
           {/* Stats Cards */}
           {resultsData && (
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-10 bento-grid">
               {[
                 { label: "Total Results", value: resultsData.total, icon: Table },
                 { label: "With Phone", value: resultsData.results.filter((r) => r.phone).length, icon: Phone },
                 { label: "With Email", value: resultsData.results.filter((r) => r.email).length, icon: Mail },
-                { label: "Sources", value: uniqueSources.length, icon: Globe },
-              ].map((stat) => (
-                <Card key={stat.label} className="border border-gray-100">
-                  <CardContent className="p-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center">
-                        <stat.icon className="w-4 h-4 text-indigo-600" />
+                { label: "Sources Used", value: uniqueSources.length, icon: Globe },
+              ].map((stat, i) => (
+                <motion.div
+                  key={stat.label}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.1 }}
+                >
+                  <Card className="glass-card h-full">
+                    <CardContent className="p-6">
+                      <div className="flex items-center gap-4">
+                        <div className="w-12 h-12 rounded-xl bg-indigo-50/50 border border-indigo-100 flex items-center justify-center shrink-0">
+                          <stat.icon className="w-5 h-5 text-indigo-600" />
+                        </div>
+                        <div>
+                          <p className="text-2xl font-extrabold text-gray-900 tracking-tight">{stat.value}</p>
+                          <p className="text-sm font-medium text-gray-500">{stat.label}</p>
+                        </div>
                       </div>
-                      <div>
-                        <p className="text-lg font-bold text-gray-900">{stat.value}</p>
-                        <p className="text-xs text-gray-500">{stat.label}</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
+                    </CardContent>
+                  </Card>
+                </motion.div>
               ))}
             </div>
           )}
@@ -219,7 +228,7 @@ export default function ResultsPage() {
               <Loader2 className="w-6 h-6 animate-spin text-indigo-500" />
             </div>
           ) : !resultsData || resultsData.results.length === 0 ? (
-            <Card className="border border-gray-100">
+            <Card className="glass-card">
               <CardContent className="p-12 text-center">
                 <Search className="w-12 h-12 text-gray-200 mx-auto mb-4" />
                 <h3 className="text-lg font-medium text-gray-700 mb-2">No results yet</h3>
@@ -227,8 +236,8 @@ export default function ResultsPage() {
                   {searchData?.status === "running"
                     ? "Search is still running. Please wait..."
                     : searchData?.status === "failed"
-                    ? "Search failed. Please try again."
-                    : "Search is pending or has no results."}
+                      ? "Search failed. Please try again."
+                      : "Search is pending or has no results."}
                 </p>
                 <Button asChild>
                   <a href="/search">Start New Search</a>
@@ -236,22 +245,22 @@ export default function ResultsPage() {
               </CardContent>
             </Card>
           ) : (
-            <Card className="border border-gray-100 shadow-sm overflow-hidden">
+            <Card className="glass-card overflow-hidden shadow-bento border-white/60">
               <div className="overflow-x-auto">
                 <table className="w-full">
                   <thead>
-                    <tr className="border-b border-gray-100 bg-gray-50/50">
-                      <th className="text-left text-xs font-semibold text-gray-500 uppercase tracking-wider px-5 py-3.5">#</th>
-                      <th className="text-left text-xs font-semibold text-gray-500 uppercase tracking-wider px-5 py-3.5">Business</th>
-                      <th className="text-left text-xs font-semibold text-gray-500 uppercase tracking-wider px-5 py-3.5">Category</th>
-                      <th className="text-left text-xs font-semibold text-gray-500 uppercase tracking-wider px-5 py-3.5">Address</th>
-                      <th className="text-left text-xs font-semibold text-gray-500 uppercase tracking-wider px-5 py-3.5">Phone</th>
-                      <th className="text-left text-xs font-semibold text-gray-500 uppercase tracking-wider px-5 py-3.5">Rating</th>
-                      <th className="text-left text-xs font-semibold text-gray-500 uppercase tracking-wider px-5 py-3.5">Existing Presence</th>
-                      <th className="text-left text-xs font-semibold text-gray-500 uppercase tracking-wider px-5 py-3.5">Notes</th>
+                    <tr className="border-b border-gray-100 bg-white/40 backdrop-blur-md">
+                      <th className="text-left text-xs font-bold text-gray-500 uppercase tracking-widest px-6 py-4">#</th>
+                      <th className="text-left text-xs font-bold text-gray-500 uppercase tracking-widest px-6 py-4">Business</th>
+                      <th className="text-left text-xs font-bold text-gray-500 uppercase tracking-widest px-6 py-4">Category</th>
+                      <th className="text-left text-xs font-bold text-gray-500 uppercase tracking-widest px-6 py-4">Address</th>
+                      <th className="text-left text-xs font-bold text-gray-500 uppercase tracking-widest px-6 py-4">Phone</th>
+                      <th className="text-left text-xs font-bold text-gray-500 uppercase tracking-widest px-6 py-4">Rating</th>
+                      <th className="text-left text-xs font-bold text-gray-500 uppercase tracking-widest px-6 py-4">Status</th>
+                      <th className="text-left text-xs font-bold text-gray-500 uppercase tracking-widest px-6 py-4">AI Notes</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-50">
+                  <tbody className="divide-y divide-gray-50 bg-white/20 backdrop-blur-sm">
                     {resultsData.results.map((biz, i) => (
                       <motion.tr
                         key={biz.id}
