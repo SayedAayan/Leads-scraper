@@ -1,63 +1,49 @@
-import { 
-  Building2, 
-  Coffee, 
-  Stethoscope, 
-  ShoppingCart, 
-  Laptop, 
-  Briefcase, 
-  Scissors, 
-  Utensils, 
-  Factory, 
-  GraduationCap, 
-  Dumbbell, 
-  Wrench,
-  Hotel
-} from "lucide-react";
+import React from 'react';
 
 export default function BackgroundPattern() {
-  // A predefined list of icons representing different industries, with well-spaced, non-congested positions.
-  const icons = [
-    { Icon: Building2, top: "12%", left: "15%", rotate: "-12deg", size: 48 },
-    { Icon: Coffee, top: "20%", left: "75%", rotate: "15deg", size: 40 },
-    { Icon: Stethoscope, top: "45%", left: "8%", rotate: "8deg", size: 56 },
-    { Icon: ShoppingCart, top: "35%", left: "85%", rotate: "-15deg", size: 44 },
-    { Icon: Laptop, top: "70%", left: "12%", rotate: "20deg", size: 52 },
-    { Icon: Factory, top: "65%", left: "82%", rotate: "-8deg", size: 48 },
-    { Icon: GraduationCap, top: "15%", left: "45%", rotate: "5deg", size: 64 },
-    { Icon: Dumbbell, top: "85%", left: "40%", rotate: "-20deg", size: 40 },
-    { Icon: Scissors, top: "50%", left: "55%", rotate: "30deg", size: 36 },
-    { Icon: Utensils, top: "80%", left: "65%", rotate: "-10deg", size: 48 },
-    { Icon: Briefcase, top: "30%", left: "30%", rotate: "-5deg", size: 40 },
-    { Icon: Wrench, top: "60%", left: "28%", rotate: "15deg", size: 44 },
-    { Icon: Hotel, top: "90%", left: "20%", rotate: "-5deg", size: 50 },
-  ];
-
   return (
-    <div className="fixed inset-0 z-[-1] pointer-events-none bg-slate-50 overflow-hidden">
-      {/* Industry Icons Pattern */}
-      {icons.map((item, index) => {
-        const { Icon, top, left, rotate, size } = item;
-        return (
-          <div
-            key={index}
-            className="absolute text-slate-900 opacity-[0.03] transition-transform duration-1000 ease-in-out"
-            style={{
-              top,
-              left,
-              transform: `rotate(${rotate})`,
-            }}
-          >
-            <Icon size={size} strokeWidth={1.5} />
-          </div>
-        );
-      })}
+    <div className="fixed inset-0 z-[-1] pointer-events-none overflow-hidden bg-[#FFFFFF]">
+      <style>
+        {`
+          @media (prefers-reduced-motion: no-preference) {
+            .anim-line-tl { animation: float-tl 80s ease-in-out infinite alternate; transform-origin: 200px 100px; will-change: transform; }
+            .anim-line-tr { animation: float-tr 110s ease-in-out infinite alternate; transform-origin: 1200px 100px; will-change: transform; }
+            .anim-line-bl { animation: float-bl 95s ease-in-out infinite alternate; transform-origin: 200px 900px; will-change: transform; }
+            .anim-line-br { animation: float-br 120s ease-in-out infinite alternate; transform-origin: 1200px 900px; will-change: transform; }
+            
+            @keyframes float-tl { 100% { transform: translate3d(25px, 20px, 0) rotate(1deg); } }
+            @keyframes float-tr { 100% { transform: translate3d(-20px, 15px, 0) rotate(-1deg); } }
+            @keyframes float-bl { 100% { transform: translate3d(15px, -20px, 0) rotate(1deg); } }
+            @keyframes float-br { 100% { transform: translate3d(-25px, -15px, 0) rotate(-1deg); } }
+          }
+        `}
+      </style>
 
-      {/* Very faint background color blobs to keep it looking premium but not overwhelming */}
-      <div className="absolute top-[-20%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-indigo-500/5 blur-[120px]" />
-      <div className="absolute bottom-[-20%] right-[-10%] w-[40vw] h-[40vw] rounded-full bg-blue-500/5 blur-[100px]" />
-      
-      {/* Subtle gradient overlay to fade edges */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-slate-50/80" />
+      {/* 
+        Single SVG covering the entire viewport.
+        Only 4 massive, continuous sweeps entering and exiting outside the frame.
+      */}
+      <div className="absolute inset-0 w-full h-full">
+        <svg
+          className="w-full h-full opacity-[0.65]"
+          viewBox="0 0 1440 1024"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="xMidYMid slice"
+        >
+          {/* Top-Left Curve */}
+          <path className="anim-line-tl" d="M-200 500 C 200 100 600 -100 1100 -200" stroke="#172554" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+
+          {/* Top-Right Curve */}
+          <path className="anim-line-tr" d="M300 -200 C 800 200 1300 400 1800 200" stroke="#172554" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+
+          {/* Bottom-Left Curve */}
+          <path className="anim-line-bl" d="M-200 700 C 300 1000 700 1100 1200 1300" stroke="#172554" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+
+          {/* Bottom-Right Curve */}
+          <path className="anim-line-br" d="M400 1300 C 900 900 1300 700 1800 600" stroke="#172554" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </div>
     </div>
   );
 }

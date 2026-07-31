@@ -3,9 +3,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { startLogin } from "@/const";
 import { motion } from "framer-motion";
-import { 
+import {
   Search, Clock, Sparkles,
-  Zap, Target, BrainCircuit, Download, Database, Globe, ArrowRight 
+  Zap, Target, BrainCircuit, Download, Database, Globe, ArrowRight
 } from "lucide-react";
 
 const features = [
@@ -54,36 +54,36 @@ export default function Home() {
   const { isAuthenticated } = useAuth();
 
   return (
-    <div className="min-h-[100dvh]">
-      {/* Hero Section */}
-      <div className="relative overflow-hidden pt-12 pb-24 lg:pt-16 lg:pb-32">
-        <div className="relative container max-w-5xl mx-auto px-4">
+    <div className="min-h-[100dvh] pb-24 space-y-12 pt-8">
+
+      {/* Hero & Stats Section Wrapped in Hero Glass Panel (#FFFFFF) */}
+      <section className="px-4 md:px-8">
+        <div className="max-w-[1400px] mx-auto bg-white/70 backdrop-blur-[32px] border border-white/80 shadow-[0_30px_90px_rgba(70,90,220,0.05)] rounded-[40px] p-8 md:p-16 lg:p-24 relative overflow-hidden">
+
           <motion.div
             initial={{ opacity: 0, y: 40, filter: "blur(10px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-4xl mx-auto text-center"
+            className="max-w-4xl mx-auto text-center mb-24"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.3, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/40 backdrop-blur-xl border border-white/60 mb-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)]"
+              className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white border border-gray-200/60 mb-8 shadow-sm"
             >
-              <Sparkles className="w-4 h-4 text-indigo-500" />
-              <span className="text-sm font-semibold text-slate-800 tracking-wide uppercase letter-spacing-wider">Next-Gen Lead Scraping</span>
+              <Sparkles className="w-4 h-4 text-[#465ADC]" />
+              <span className="text-sm font-semibold text-slate-800 tracking-wide uppercase">AI Business Intelligence</span>
             </motion.div>
 
-            <h1 className="text-6xl lg:text-[6rem] font-bold tracking-tighter text-slate-900 mb-8 leading-[1.05]">
-              The Ultimate
+            <h1 className="text-5xl lg:text-[5.5rem] font-bold tracking-tighter text-slate-900 mb-8 leading-[1.05]">
+              Discover & Verify
               <br />
-              <span className="block mt-2">
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-slate-800 via-indigo-600 to-slate-800">Business Directory</span>
-              </span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-slate-900 via-[#465ADC] to-slate-900">Business Data Instantly</span>
             </h1>
 
             <p className="text-xl lg:text-2xl text-slate-600 mb-12 max-w-3xl mx-auto leading-relaxed font-light">
-              Harvest real business data from 5+ premium sources simultaneously. High-quality phone numbers, emails, and contact details in seconds.
+              Tap into our intelligent data network to extract, verify, and organize premium B2B contacts across India in real-time.
             </p>
 
             <div className="flex justify-center">
@@ -98,127 +98,129 @@ export default function Home() {
                   }
                 }}
               >
-                Start Generating Leads
+                Start Data Extraction
                 <ArrowRight className="w-5 h-5 ml-2 opacity-80" />
               </Button>
             </div>
           </motion.div>
-        </div>
-      </div>
 
-      {/* Real-time Stats */}
-      <div className="container max-w-6xl mx-auto px-4 mb-40">
-        <motion.div 
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: false, margin: "-100px" }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-8"
-        >
-          {stats.map((item, i) => (
-            <motion.div key={i} variants={itemVariants}>
-              <Card className="bg-white/60 backdrop-blur-3xl border border-white/80 rounded-[2.5rem] p-10 text-center shadow-[0_20px_60px_-15px_rgba(0,0,0,0.05)] hover:-translate-y-1 hover:shadow-[0_30px_70px_-15px_rgba(0,0,0,0.08)] transition-all duration-500">
-                <div className="w-14 h-14 mx-auto bg-slate-50 text-indigo-600 rounded-full flex items-center justify-center mb-8 shadow-sm border border-gray-100">
-                  <item.icon className="w-6 h-6 stroke-[1.5]" />
-                </div>
-                <h3 className="font-bold text-slate-900 mb-3 text-4xl tracking-tight">{item.count}</h3>
-                <p className="text-slate-500 font-medium text-lg">{item.label}</p>
-              </Card>
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
-
-      {/* Features Section */}
-      <div className="container max-w-6xl mx-auto px-4 mb-40">
-        <div className="text-center mb-20">
-          <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 mb-6 tracking-tight">Everything You Need</h2>
-          <p className="text-xl text-slate-500 max-w-2xl mx-auto font-light">A highly refined suite of tools designed to maximize your outreach potential.</p>
-        </div>
-
-        <motion.div 
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: false, margin: "-100px" }}
-          className="grid grid-cols-1 md:grid-cols-2 gap-8"
-        >
-          {features.map((feature) => (
-            <motion.div key={feature.title} variants={itemVariants}>
-              <Card className="bg-white/60 backdrop-blur-3xl p-10 h-full border border-white/80 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.05)] rounded-[2.5rem] hover:-translate-y-1 hover:shadow-[0_30px_70px_-15px_rgba(0,0,0,0.08)] transition-all duration-500 group">
-                <div className="flex gap-8">
-                  <div className="flex-shrink-0">
-                    <div className="w-14 h-14 rounded-full bg-slate-50 border border-gray-100 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-500">
-                      <feature.icon className="w-6 h-6 text-indigo-600 stroke-[1.5]" />
-                    </div>
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-slate-900 mb-3 text-2xl tracking-tight">{feature.title}</h3>
-                    <p className="text-slate-500 leading-relaxed text-lg font-light">{feature.description}</p>
-                  </div>
-                </div>
-              </Card>
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
-
-      {/* How it Works Section */}
-      <div className="container max-w-6xl mx-auto px-4 mb-40">
-        <div className="text-center bg-white/40 backdrop-blur-3xl rounded-[3.5rem] p-16 lg:p-24 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.05)] border border-white/80 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-[40rem] h-[40rem] bg-indigo-500/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-          
-          <div className="relative z-10">
-            <h2 className="text-4xl font-bold text-slate-900 mb-20 tracking-tight">How it works in 3 steps</h2>
-            
-            <motion.div 
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: false, margin: "-100px" }}
-              className="grid grid-cols-1 md:grid-cols-3 gap-16"
-            >
-              <motion.div variants={itemVariants} className="flex flex-col items-center">
-                <div className="w-12 h-12 rounded-full bg-slate-100 text-slate-900 font-bold text-xl flex items-center justify-center mb-8 border border-white shadow-sm">1</div>
-                <h3 className="text-xl font-semibold text-slate-900 mb-4">Define Target</h3>
-                <p className="text-slate-500 text-lg font-light leading-relaxed">Enter your ideal business category and city, or let our AI analyze your product to find the perfect fit.</p>
-              </motion.div>
-              <motion.div variants={itemVariants} className="flex flex-col items-center relative">
-                <div className="hidden md:block absolute top-6 left-[-20%] w-[140%] h-[1px] bg-gradient-to-r from-transparent via-slate-200 to-transparent z-[-1]" />
-                <div className="w-12 h-12 rounded-full bg-indigo-600 text-white font-bold text-xl flex items-center justify-center mb-8 shadow-lg shadow-indigo-600/20">2</div>
-                <h3 className="text-xl font-semibold text-slate-900 mb-4">Extract Leads</h3>
-                <p className="text-slate-500 text-lg font-light leading-relaxed">Our engine scans multiple premium directories concurrently to gather verified contact information.</p>
-              </motion.div>
-              <motion.div variants={itemVariants} className="flex flex-col items-center relative">
-                <div className="w-12 h-12 rounded-full bg-slate-100 text-slate-900 font-bold text-xl flex items-center justify-center mb-8 border border-white shadow-sm">3</div>
-                <h3 className="text-xl font-semibold text-slate-900 mb-4">Export & Close</h3>
-                <p className="text-slate-500 text-lg font-light leading-relaxed">Download a clean CSV with names, phone numbers, and emails ready for your CRM and outreach campaigns.</p>
-              </motion.div>
-            </motion.div>
-          </div>
-        </div>
-      </div>
-
-      {/* Dashboard Section */}
-      <div className="container py-8 lg:py-24 mb-20">
-        <div className="max-w-6xl mx-auto">
-          <motion.div 
+          {/* Stats inside Hero Panel */}
+          <motion.div
             variants={containerVariants}
             initial="hidden"
             whileInView="show"
             viewport={{ once: false, margin: "-100px" }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-8"
+            className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto"
+          >
+            {stats.map((item, i) => (
+              <motion.div key={i} variants={itemVariants}>
+                <Card className="bg-white/80 border border-gray-200/50 rounded-[2rem] p-8 text-center shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-500">
+                  <div className="w-12 h-12 mx-auto bg-[#F6F8FF] text-[#465ADC] rounded-full flex items-center justify-center mb-6 border border-indigo-100">
+                    <item.icon className="w-5 h-5 stroke-[1.5]" />
+                  </div>
+                  <h3 className="font-bold text-slate-900 mb-2 text-3xl tracking-tight">{item.count}</h3>
+                  <p className="text-slate-500 font-medium text-sm">{item.label}</p>
+                </Card>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Features Section Glass Panel (#FAFBFF) */}
+      <section className="px-4 md:px-8">
+        <div className="max-w-[1400px] mx-auto bg-[#FAFBFF]/70 backdrop-blur-[32px] border border-white/80 shadow-[0_30px_90px_rgba(70,90,220,0.05)] rounded-[40px] p-8 md:p-16 lg:p-24">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 mb-6 tracking-tight">Intelligent Architecture</h2>
+            <p className="text-xl text-slate-500 max-w-2xl mx-auto font-light">A suite of powerful extraction and verification tools designed for scale.</p>
+          </div>
+
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: false, margin: "-100px" }}
+            className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto"
+          >
+            {features.map((feature) => (
+              <motion.div key={feature.title} variants={itemVariants}>
+                <Card className="bg-white/90 p-8 h-full border border-gray-200/50 shadow-sm rounded-[2rem] hover:-translate-y-1 hover:shadow-md transition-all duration-500 group">
+                  <div className="flex gap-6">
+                    <div className="flex-shrink-0">
+                      <div className="w-12 h-12 rounded-full bg-[#F6F8FF] border border-indigo-100 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-500">
+                        <feature.icon className="w-5 h-5 text-[#465ADC] stroke-[1.5]" />
+                      </div>
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-slate-900 mb-2 text-xl tracking-tight">{feature.title}</h3>
+                      <p className="text-slate-500 leading-relaxed font-light">{feature.description}</p>
+                    </div>
+                  </div>
+                </Card>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* How it Works Section Glass Panel (#F6F8FF) */}
+      <section className="px-4 md:px-8">
+        <div className="max-w-[1400px] mx-auto bg-[#F6F8FF]/70 backdrop-blur-[32px] border border-white/80 shadow-[0_30px_90px_rgba(70,90,220,0.05)] rounded-[40px] p-8 md:p-16 lg:p-24">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-slate-900 mb-6 tracking-tight">Data Flow Process</h2>
+          </div>
+
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: false, margin: "-100px" }}
+            className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-5xl mx-auto relative"
+          >
+            <div className="hidden md:block absolute top-6 left-[15%] w-[70%] h-[1px] bg-gradient-to-r from-transparent via-indigo-200 to-transparent z-0" />
+
+            <motion.div variants={itemVariants} className="flex flex-col items-center relative z-10">
+              <div className="w-12 h-12 rounded-full bg-white text-slate-900 font-bold text-lg flex items-center justify-center mb-6 border border-gray-200 shadow-sm">1</div>
+              <h3 className="text-lg font-semibold text-slate-900 mb-3">Input Parameters</h3>
+              <p className="text-slate-500 font-light leading-relaxed text-center">Define specific industry verticals and geographic boundaries for the AI to target.</p>
+            </motion.div>
+
+            <motion.div variants={itemVariants} className="flex flex-col items-center relative z-10">
+              <div className="w-12 h-12 rounded-full bg-[#465ADC] text-white font-bold text-lg flex items-center justify-center mb-6 shadow-md shadow-indigo-500/20">2</div>
+              <h3 className="text-lg font-semibold text-slate-900 mb-3">Network Extraction</h3>
+              <p className="text-slate-500 font-light leading-relaxed text-center">The engine queries multiple verified sources concurrently, validating contact data.</p>
+            </motion.div>
+
+            <motion.div variants={itemVariants} className="flex flex-col items-center relative z-10">
+              <div className="w-12 h-12 rounded-full bg-white text-slate-900 font-bold text-lg flex items-center justify-center mb-6 border border-gray-200 shadow-sm">3</div>
+              <h3 className="text-lg font-semibold text-slate-900 mb-3">CRM Integration</h3>
+              <p className="text-slate-500 font-light leading-relaxed text-center">Export standardized, clean data packages ready for immediate outreach deployment.</p>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Search / Dashboard Section Glass Panel (#FFFFFF) */}
+      <section className="px-4 md:px-8">
+        <div className="max-w-[1400px] mx-auto bg-white/70 backdrop-blur-[32px] border border-white/80 shadow-[0_30px_90px_rgba(70,90,220,0.05)] rounded-[40px] p-8 md:p-16 lg:p-24">
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: false, margin: "-100px" }}
+            className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto"
           >
             {/* Primary Action */}
             <motion.div variants={itemVariants} className="md:col-span-2">
-              <Card className="h-full bg-white/70 backdrop-blur-3xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.05)] border border-white/80 hover:-translate-y-1 hover:shadow-[0_30px_70px_-15px_rgba(0,0,0,0.08)] transition-all duration-500 group overflow-hidden relative cursor-pointer rounded-[2.5rem]" onClick={() => window.location.href = "/search"}>
+              <Card className="h-full bg-slate-900 shadow-xl hover:-translate-y-1 hover:shadow-2xl transition-all duration-500 group overflow-hidden relative cursor-pointer rounded-[2rem] border-0" onClick={() => window.location.href = "/search"}>
+                <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 <CardContent className="p-10 lg:p-14 relative z-10 flex flex-col h-full justify-center">
-                  <div className="w-16 h-16 rounded-full bg-slate-900 flex items-center justify-center mb-8 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5)] group-hover:scale-105 transition-transform duration-500">
+                  <div className="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center mb-8 backdrop-blur-sm group-hover:scale-105 transition-transform duration-500">
                     <Search className="w-6 h-6 text-white stroke-[1.5]" />
                   </div>
                   <div>
-                    <h3 className="text-3xl font-bold text-slate-900 mb-3 group-hover:text-indigo-600 transition-colors tracking-tight">Start New Search</h3>
-                    <p className="text-slate-500 text-xl font-light">Find highly targeted business leads by category and location across India.</p>
+                    <h3 className="text-3xl font-bold text-white mb-3 tracking-tight">Initiate Extraction</h3>
+                    <p className="text-slate-300 text-lg font-light">Deploy the AI scanner across specific Indian regions to compile verified business datasets.</p>
                   </div>
                 </CardContent>
               </Card>
@@ -226,23 +228,23 @@ export default function Home() {
 
             {/* Secondary Actions */}
             <motion.div variants={itemVariants} className="flex flex-col gap-8 h-full">
-              <Card className="bg-white/70 backdrop-blur-3xl flex-1 p-8 border border-white/80 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.05)] hover:-translate-y-1 hover:shadow-[0_30px_70px_-15px_rgba(0,0,0,0.08)] transition-all duration-500 rounded-[2.5rem] cursor-pointer group" onClick={() => window.location.href = "/results"}>
+              <Card className="bg-white flex-1 p-8 border border-gray-200/50 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-500 rounded-[2rem] cursor-pointer group" onClick={() => window.location.href = "/results"}>
                 <div className="flex items-start justify-between mb-4">
-                  <div className="w-12 h-12 rounded-full bg-slate-50 border border-gray-100 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-500">
-                    <Clock className="w-5 h-5 text-indigo-600 stroke-[1.5]" />
+                  <div className="w-12 h-12 rounded-full bg-[#F6F8FF] border border-indigo-100 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-500">
+                    <Clock className="w-5 h-5 text-[#465ADC] stroke-[1.5]" />
                   </div>
                 </div>
                 <div>
-                  <h4 className="font-bold text-slate-900 text-xl mb-1 tracking-tight">Recent History</h4>
-                  <p className="text-sm text-slate-500 font-light">View past scraping results</p>
+                  <h4 className="font-bold text-slate-900 text-lg mb-1 tracking-tight">Data Logs</h4>
+                  <p className="text-sm text-slate-500 font-light">Access previously extracted databases</p>
                 </div>
               </Card>
-              
-              <Card className="bg-white/70 backdrop-blur-3xl p-8 border border-white/80 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.05)] rounded-[2.5rem]">
-                <h4 className="font-semibold text-slate-900 text-sm uppercase tracking-wider mb-6">Quick Start</h4>
+
+              <Card className="bg-white p-8 border border-gray-200/50 shadow-sm rounded-[2rem]">
+                <h4 className="font-semibold text-slate-900 text-sm uppercase tracking-wider mb-5">Frequent Queries</h4>
                 <div className="flex flex-wrap gap-2">
-                  {["Restaurants", "Hospitals", "Real Estate", "Others"].map(tag => (
-                    <button key={tag} className="h-10 px-5 rounded-full text-sm font-medium border border-gray-200/50 bg-white/50 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all shadow-sm hover:shadow">
+                  {["Software", "Manufacturing", "Healthcare", "Logistics"].map(tag => (
+                    <button key={tag} className="h-9 px-4 rounded-full text-xs font-medium border border-gray-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all">
                       {tag}
                     </button>
                   ))}
@@ -251,7 +253,8 @@ export default function Home() {
             </motion.div>
           </motion.div>
         </div>
-      </div>
+      </section>
+
     </div>
   );
 }

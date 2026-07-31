@@ -157,7 +157,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
       </main>
 
       {/* Detailed Footer */}
-      <footer className="w-full border-t border-gray-200/50 bg-white/40 backdrop-blur-3xl mt-auto relative overflow-hidden">
+      <footer className="w-full border-t border-gray-200/50 bg-[#F8F9FF]/80 backdrop-blur-3xl mt-auto relative overflow-hidden">
         {/* Subtle background glow */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[800px] h-[1px] bg-gradient-to-r from-transparent via-indigo-500/20 to-transparent" />
         
